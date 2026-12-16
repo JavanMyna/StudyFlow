@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="StudyFlow is a calm, focused study planner for capturing tasks and deadlines, tracking progress, and finishing what matters.">
-  <meta name="theme-color" content="#f1f4fa">
+  <meta name="theme-color" content="#e8ece2">
   <title>StudyFlow — Less juggling. More finishing.</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -15,26 +15,30 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-          <rect width="40" height="40" rx="12" fill="#2b59ff"/>
-          <path d="M11.5 20.5l5.2 5.2L28.5 14" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="31" cy="10" r="3.5" fill="#ffd75e"/>
+        <svg class="brand-mark" viewBox="0 0 40 40" width="42" height="42" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#16352b"/>
+          <path d="M29 0h0a11 11 0 0 1 11 11v0L29 0z" fill="#ff6b3d"/>
+          <path d="M11.5 20.6l5.8 5.8L28.7 13.6" fill="none" stroke="#fcfbf5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand-name">Study<em>Flow</em></span>
       </div>
 
       <p class="date-chip" id="dateChip">
-        <span class="date-dot" aria-hidden="true"></span>
-        <span id="currentDateText">Today</span>
+        <span class="date-chip-cal" aria-hidden="true">
+          <span id="dateMonth">Dec</span>
+          <span id="dateWeekday">Wed</span>
+        </span>
+        <span class="date-chip-day" id="dateDay" aria-hidden="true">16</span>
+        <span class="sr-only">Today is <span id="currentDateText">December 16</span>.</span>
       </p>
     </header>
 
     <main class="layout" id="main" tabindex="-1">
       <aside class="sidebar" aria-label="Study overview">
         <div class="hero">
-          <p class="eyebrow">Your study planner</p>
-          <h1>Less juggling.<br><em>More finishing.</em></h1>
-          <p class="hero-copy">Capture every deadline in one calm list, tick off what's done, and watch your progress add up.</p>
+          <p class="eyebrow">Your study desk</p>
+          <h1>Less juggling.<br><span class="hero-accent">More finishing.</span></h1>
+          <p class="hero-copy">Every deadline in one clear list. Tick off what's done and see where you stand.</p>
         </div>
 
         <section class="progress-card" id="progressCard" aria-labelledby="progressTitle">
@@ -43,7 +47,7 @@
             <p class="progress-fraction" id="progressFraction">0 of 0 done</p>
           </div>
 
-          <p class="progress-figure" aria-hidden="true"><span id="progressPercentage">0%</span></p>
+          <p class="progress-figure" aria-hidden="true"><span id="progressPercentage">0</span><span class="progress-percent">%</span></p>
 
           <div class="progress-track" id="progressBar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 of 0 tasks completed">
             <div class="progress-fill" id="progressFill"></div>
@@ -72,7 +76,7 @@
         <section class="composer" aria-labelledby="composerTitle">
           <div class="composer-head">
             <h2 id="composerTitle">Add a task</h2>
-            <p class="composer-sub">What needs to get done?</p>
+            <p class="composer-sub">Name it and give it a deadline.</p>
           </div>
 
           <form class="task-form" id="taskForm" novalidate>
@@ -150,15 +154,13 @@
             <ul class="task-list" id="taskList" aria-label="Study tasks"></ul>
 
             <div class="empty-state" id="emptyState" hidden>
-              <svg class="empty-art" viewBox="0 0 140 100" width="132" height="94" aria-hidden="true">
-                <rect x="46" y="10" width="72" height="76" rx="12" fill="#dbe6ff" transform="rotate(7 82 48)"/>
-                <rect x="20" y="18" width="78" height="72" rx="12" fill="#fff1bd" transform="rotate(-5 59 54)"/>
-                <rect x="30" y="15" width="84" height="72" rx="12" fill="#ffffff" stroke="#16213a" stroke-width="2.5"/>
-                <circle cx="49" cy="37" r="8" fill="#2b59ff"/>
-                <path d="M45.3 37.2l2.5 2.5 4.9-5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M65 36h32M65 45h20" fill="none" stroke="#16213a" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="49" cy="62" r="8" fill="#ffd75e"/>
-                <path d="M65 61h26M65 70h16" fill="none" stroke="#aab7cb" stroke-width="3" stroke-linecap="round"/>
+              <svg class="empty-art" viewBox="0 0 150 112" width="150" height="112" aria-hidden="true">
+                <rect x="44" y="15" width="82" height="72" rx="10" fill="var(--sky)" transform="rotate(8 85 51)"/>
+                <rect x="24" y="20" width="88" height="72" rx="10" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.5"/>
+                <rect x="40" y="38" width="27" height="6" rx="3" fill="var(--butter)"/>
+                <path d="M40 55h56M40 67h40" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity=".32"/>
+                <circle cx="104" cy="28" r="15" fill="var(--tangerine)" stroke="var(--ink)" stroke-width="2.5"/>
+                <path d="M97.8 28.8l4 4 7.2-7.8" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <h3 class="empty-title" id="emptyTitle">A clean page.</h3>
               <p class="empty-message" id="emptyMessage">Add your first task and deadline. Everything stays saved in this browser.</p>

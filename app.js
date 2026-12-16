@@ -35,11 +35,9 @@
     day: 'numeric',
     year: 'numeric',
   });
-  const headerDateFormatter = new Intl.DateTimeFormat('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
+  const weekdayFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'short' });
+  const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short' });
+  const dayNumberFormatter = new Intl.DateTimeFormat('en-US', { day: 'numeric' });
   const headerDateLongFormatter = new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -52,6 +50,9 @@
   const els = {
     dateChip: $('dateChip'),
     currentDateText: $('currentDateText'),
+    dateMonth: $('dateMonth'),
+    dateWeekday: $('dateWeekday'),
+    dateDay: $('dateDay'),
 
     form: $('taskForm'),
     titleField: $('titleField'),
@@ -270,7 +271,10 @@
 
   function renderToday() {
     const now = new Date();
-    els.currentDateText.textContent = headerDateFormatter.format(now);
+    els.currentDateText.textContent = headerDateLongFormatter.format(now);
+    els.dateMonth.textContent = monthFormatter.format(now);
+    els.dateWeekday.textContent = weekdayFormatter.format(now);
+    els.dateDay.textContent = dayNumberFormatter.format(now);
     els.dateChip.title = headerDateLongFormatter.format(now);
   }
 
@@ -285,7 +289,7 @@
   }
 
   function renderProgress(stats) {
-    els.progressPercentage.textContent = `${stats.percent}%`;
+    els.progressPercentage.textContent = String(stats.percent);
     els.progressFill.style.width = `${stats.percent}%`;
     els.progressBar.setAttribute('aria-valuenow', String(stats.percent));
     els.progressBar.setAttribute(
